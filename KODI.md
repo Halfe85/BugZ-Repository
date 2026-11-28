@@ -10,7 +10,7 @@
 5. Install/update Otaku, restart Kodi, enable AnimePahe, and rescrape an episode.
 
 The addon ID remains plugin.video.otaku and settings remain in the active Kodi
-profile. The published custom version is 5.3.3+bugz.3. Required context.otaku is
+profile. The locally packaged custom version is 5.3.3+bugz.4. Required context.otaku is
 indexed here and downloaded from its upstream Hooty distribution. Kodi's normal addon dependency installer handles
 beautifulsoup4, inputstreamhelper, and pyqrcode using configured repositories.
 The repository uses a Kodi 20+ directory because Otaku requires xbmc.python 3.0.1.
@@ -97,3 +97,21 @@ Otaku's actual HTTP client succeeded during investigation.
 Run `python tools/test_anilist_metadata.py -v` for recovery and caller regressions.
 A bugz.3 rebuild requires its modified source (extract the published ZIP into
 _local/source/ or capture an installed bugz.3 addon).
+
+## AnimePahe audio and subtitle selection
+
+bugz.4 avoids selecting an audio or subtitle track that Kodi is already playing.
+The desktop Kodi log showed both streams reopening immediately after the startup
+hold in bugz.3. Selection now uses Kodi's reported track indices, handles missing
+tracks and metadata safely, and bases dub subtitle visibility on the selected
+audio language. The three-second startup hold is retained.
+
+Run `python tools/test_stream_preferences.py -v` for the selection regressions.
+The release requires its modified source; extract the bugz.4 ZIP into
+_local/source/ on a fresh checkout before rebuilding.
+
+This is a correction to stream selection, not a verified subtitle timing fix.
+No timestamp offset is added. Shield playback, first-track sound, and subtitle
+synchronization still need verification with the affected episode. For a timing
+report, include the Kodi/InputStream Adaptive versions, show and episode,
+selected audio/subtitle tracks, and whether the offset is constant or drifts.

@@ -19,7 +19,7 @@ def source(name):
     path = ROOT / '_local/source' / PREFIX / name
     if path.exists():
         return path.read_text()
-    with zipfile.ZipFile(ROOT / 'kodi/plugin.video.otaku/plugin.video.otaku-5.3.3+bugz.3.zip') as archive:
+    with zipfile.ZipFile(ROOT / 'kodi/plugin.video.otaku/plugin.video.otaku-5.3.3+bugz.4.zip') as archive:
         return archive.read(PREFIX + name).decode()
 
 
